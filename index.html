@@ -121,6 +121,7 @@ _tmr.push({id: "3797393", type: "pageView", start: (new Date()).getTime()});
   .nav-toggle.open i:nth-child(1){top:23px;transform:rotate(45deg)}
   .nav-toggle.open i:nth-child(2){opacity:0}
   .nav-toggle.open i:nth-child(3){top:23px;transform:rotate(-45deg)}
+  .lang-switch{display:none}
 
   /* Hero */
   .hero{position:relative;overflow:hidden;padding:64px 0 72px;background:radial-gradient(120% 120% at 85% 0%,#e6f1ee 0%,#f4f7fb 45%)}
@@ -291,6 +292,15 @@ _tmr.push({id: "3797393", type: "pageView", start: (new Date()).getTime()});
     .brand-filters::-webkit-scrollbar{display:none}
     .f-btn{white-space:nowrap;}
     .btn-sm{min-height:44px}
+    #catalogGrid .p-card{display:none}
+    #catalogGrid .p-card:not(.hide){display:flex}
+    #catalogGrid:not(.tab-open) .p-card:not([data-sample]){display:none}
+    #brandFilters .f-btn[data-f="Все"]{display:none}
+    .nav{gap:10px}
+    .lang-switch{display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-weight:700;font-size:14px;line-height:1;margin-left:auto;text-decoration:none;background:#fff;flex:none}
+    .lang-switch svg{width:17px;height:17px;flex:none}
+    .nav-toggle{margin-left:0}
+    .nav-menu a[hreflang]{display:none}
   }
 
   .hero-figure img{max-width:100%}
@@ -323,6 +333,7 @@ _tmr.push({id: "3797393", type: "pageView", start: (new Date()).getTime()});
       <a href="#contacts">Связаться</a>
       <a href="/en/" hreflang="en" lang="en">EN</a>
     </nav>
+    <a class="lang-switch" href="/en/" hreflang="en" lang="en" aria-label="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>EN</a>
     <button class="nav-toggle" id="navToggle" aria-label="Меню" aria-expanded="false"><i></i><i></i><i></i></button>
   </div>
 </header>
@@ -541,7 +552,7 @@ _tmr.push({id: "3797393", type: "pageView", start: (new Date()).getTime()});
     <div class="p-actions"><a class="btn btn-primary btn-buy" href="javascript:void(0)" data-model="kia-optima">Купить за 1499 ₽</a></div>
   </div>
 </article>
-<article class="p-card" data-brand="Kia" data-name="kia rio" data-model="kia-rio" data-href="kia-rio.html">
+<article class="p-card" data-sample data-brand="Kia" data-name="kia rio" data-model="kia-rio" data-href="kia-rio.html">
   <a class="p-photo" href="kia-rio.html" aria-label="Kia Rio — открыть прайс"><img decoding="async" width="900" height="675" src="img/cars/kia-rio.webp" alt="Kia Rio — бу-запчасти" loading="lazy">
     <span class="p-ribbon ok">В наличии</span>
   </a>
@@ -1364,7 +1375,11 @@ _tmr.push({id: "3797393", type: "pageView", start: (new Date()).getTime()});
       c.classList.toggle("hide",!hit);if(hit)n++;});
     if(cnt)cnt.textContent=n+" показано из "+cards.length;
   }
-  brandBtns.forEach(function(b){b.addEventListener("click",function(){brandBtns.forEach(function(x){x.classList.remove("active")});b.classList.add("active");filterBrand=b.getAttribute("data-f");apply()})});
+  function setBrand(f){filterBrand=f;grid.classList.toggle("tab-open",f!=="Все");apply()}
+  brandBtns.forEach(function(b){b.addEventListener("click",function(){
+    var f=b.getAttribute("data-f");
+    if(window.matchMedia&&window.matchMedia("(max-width:700px)").matches&&f!=="Все"&&filterBrand===f&&b.classList.contains("active")){brandBtns.forEach(function(x){x.classList.toggle("active",x.getAttribute("data-f")==="Все")});setBrand("Все");return}
+    brandBtns.forEach(function(x){x.classList.remove("active")});b.classList.add("active");setBrand(f)})});
   if(search)search.addEventListener("input",apply);
 
   // Тарифы -> в форму
