@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://excelprice.ru/sitemap.xml
+Sitemap: https://www.excelprice.ru/sitemap.xml
